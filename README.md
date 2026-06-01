@@ -94,10 +94,11 @@ ChatGPT
 
 Used for:
 
-- architecture planning
-- CUDA extension scaffolding
-- benchmark workflow design
-- documentation assistance
+- Reviewing portions of the C++ implementation.
+- Understanding PyTorch C++/CUDA extension integration.
+- Verifying the benchmark workflow structure.
+- Reviewing the vulnerability trigger and verification pipeline.
+- Debugging build and runtime issues encountered during development
 
 ### Human Validation
 
@@ -107,6 +108,17 @@ All code was:
 - compiled successfully
 - tested with ASAN
 - verified against PyTorch outputs
+
+I designed, executed, tested, and validated the project workflow. Since I am more experienced with Python than low-level C++/CUDA development, I used ChatGPT primarily as a learning and verification aid while implementing and debugging the benchmark.
+
+I reviewed the generated suggestions, adapted them where necessary, executed all compilation and testing steps, analyzed the outputs, and verified the final results manually.
+
+During development, I added concise single-line comments throughout the codebase to clearly identify major implementation sections and improve readability during testing and debugging.
+
+Since I was not previously familiar with integrating C++/CUDA extensions directly with Python and PyTorch, a significant portion of the effort was spent understanding the build process, extension loading mechanisms, AddressSanitizer behavior, and the interaction between Python and low-level systems code. Initial development was challenging without a properly configured environment, and moving to Google Colab helped streamline compilation, testing, and validation.
+
+AI assistance was primarily used as a learning and verification resource for reviewing portions of the C++ implementation, understanding PyTorch extension integration patterns, and validating the vulnerability trigger and verification workflow. All generated suggestions were reviewed, tested, and adapted as necessary before inclusion in the final project.
+
 
 ### Issues Encountered
 
@@ -120,6 +132,7 @@ All code was:
 - Reconfigured runtime
 - Used isolated ASAN trigger validation
 - Revalidated patched implementation
+- The implementation was iteratively tested and validated using compilation logs, AddressSanitizer diagnostics, and numerical verification against equivalent PyTorch operations. Final outputs were manually reviewed to ensure correctness and reproducibility.
 
 ---
 
