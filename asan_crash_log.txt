@@ -1,0 +1,28 @@
+Running standalone ASAN trigger...
+Copying 1024 floats into 32-float stack buffer
+=================================================================
+==6555==ERROR: AddressSanitizer: memcpy-param-overlap: memory ranges [0x7ffc3e88b840,0x7ffc3e88c840) and [0x7ffc3e88b8e0, 0x7ffc3e88c8e0) overlap
+    #0 0x7f45c12371ed in __interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827
+    #1 0x5ae306ac350a in main modules/asan_trigger.cpp:16
+    #2 0x7f45c0ccad8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+    #3 0x7f45c0ccae3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)
+    #4 0x5ae306ac3284 in _start (/content/vulnerability_benchmark_ops/modules/asan_trigger+0x1284)
+
+Address 0x7ffc3e88b840 is located in stack of thread T0 at offset 32 in frame
+    #0 0x5ae306ac3358 in main modules/asan_trigger.cpp:5
+
+  This frame has 2 object(s):
+    [32, 160) 'scratch' (line 6) <== Memory access at offset 32 partially overflows this variable
+    [192, 4288) 'adversarial_input' (line 7) <== Memory access at offset 32 partially underflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+Address 0x7ffc3e88b8e0 is located in stack of thread T0 at offset 192 in frame
+    #0 0x5ae306ac3358 in main modules/asan_trigger.cpp:5
+
+  This frame has 2 object(s):
+    [32, 160) 'scratch' (line 6)
+    [192, 4288) 'adversarial_input' (line 7) <== Memory access at offset 192 is inside this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: memcpy-param-overlap ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827 in __interceptor_memcpy
+==6555==ABORTING

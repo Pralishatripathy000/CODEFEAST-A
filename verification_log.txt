@@ -1,0 +1,5 @@
+\n===== Verification Metrics =====
+Reproducibility Status: True
+Maximum Absolute Difference: 0.0
+Processing Throughput: 48924.57716085384
+Peak GPU Memory (MB): 0.19287109375
